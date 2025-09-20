@@ -14,6 +14,7 @@ class HashMapTest < Minitest::Test
     end
 
     assert_equal(447, HashMap.rolling_hash("hoge"))
+    assert_equal(182458, HashMap.rolling_hash("あいうえお" * 100))
   end
 
   def test_get

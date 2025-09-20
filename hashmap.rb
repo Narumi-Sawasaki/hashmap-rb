@@ -1,11 +1,12 @@
 class HashMap
   ROLLING_HASH_BASE = 7
+  ROLLING_HASH_MODULUS = 1_000_007
 
   def self.rolling_hash(str)
     raise "The key must be String" unless str.is_a? String
     raise "The key must be not empty" if str.empty?
 
-    str.chars.map { |c| c.ord + ROLLING_HASH_BASE }.sum
+    str.chars.map { |c| c.ord + ROLLING_HASH_BASE }.sum % ROLLING_HASH_MODULUS
   end
 
   def initialize
