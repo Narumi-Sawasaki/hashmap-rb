@@ -28,6 +28,21 @@ class HashMap
   end
 
   def get(key)
+    idx = get_index(key)
+
+    idx ? @values[idx] : nil
+  end
+
+  def delete(key)
+    idx = get_index(key)
+
+    return nil if idx >= @keys.size
+    value = @values[idx]
+    @values[idx] = nil
+    value
+  end
+
+  private def get_index(key)
     idx = self.class.rolling_hash(key)
     keys_length = @keys.size
 
@@ -35,6 +50,6 @@ class HashMap
       idx += 1
     end
 
-    idx < keys_length ? @values[idx] : nil
+    idx < keys_length ? idx : nil
   end
 end

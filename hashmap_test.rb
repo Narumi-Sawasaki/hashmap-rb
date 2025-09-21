@@ -20,7 +20,29 @@ class HashMapTest < Minitest::Test
   def test_get
     hm = HashMap.new
 
+    assert_nil(hm.get("huga"))
+
     hm.put("hoge", "This is a value.")
     assert_equal("This is a value.", hm.get("hoge"))
+  end
+
+  def test_delete
+    hm = HashMap.new
+
+    hm.put("hoge", "This is a value.")
+    assert_equal("This is a value.", hm.get("hoge"))
+
+    hm.delete("hoge")
+    assert_nil(hm.get("hoge"))
+  end
+
+  def test_put
+    hm = HashMap.new
+
+    hm.put("hoge", "Value1")
+    hm.put("geho", "Value2")
+
+    assert_equal("Value1", hm.get("hoge"))
+    assert_equal("Value2", hm.get("geho"))
   end
 end
